@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Call to Leap Invest · simple growth</title>
+    <!-- Font Awesome (free) for WhatsApp icon and minor icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background-color: #f4fbf5;   /* very light green-white mix */
+            color: #1e2e1e;
+            line-height: 1.5;
+        }
+
+        /* main white-green theme */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* hero section — first thing visitor sees */
+        .hero {
+            background: linear-gradient(145deg, #0a4b33 0%, #1f6e43 100%);
+            color: white;
+            padding: 3.5rem 1.5rem;
+            border-radius: 0 0 40px 40px;
+            box-shadow: 0 10px 20px rgba(0, 60, 30, 0.15);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+            max-width: 850px;
+            margin: 0 auto 1rem auto;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .hero-highlight {
+            background-color: #e6ffed;
+            color: #0a4b33;
+            display: inline-block;
+            padding: 0.6rem 1.8rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin-top: 0.8rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .hero i {
+            margin-right: 6px;
+            color: #25d366; /* whatsapp green */
+        }
+
+        /* cards / sections with white background, green touches */
+        .card-panel {
+            background: white;
+            border-radius: 30px;
+            padding: 2.5rem 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 12px 28px rgba(0, 40, 20, 0.08);
+            border: 1px solid #d9f0da;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .section-title span {
+            background: #0a4b33;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #0a4b33;
+            letter-spacing: -0.02em;
+        }
+
+        .about-text {
+            font-size: 1.25rem;
+            color: #1f3a1f;
+            margin-bottom: 1.8rem;
+            border-left: 6px solid #2ecc71;
+            padding-left: 1.8rem;
+            background: #f9fff9;
+            border-radius: 0 20px 20px 0;
+            line-height: 1.6;
+        }
+
+        /* earnings/testimonials grid */
+        .earnings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin: 30px 0 20px;
+        }
+
+        .earning-item {
+            background: #f0f9f0;
+            border-radius: 24px;
+            padding: 1.8rem 1.2rem;
+            text-align: center;
+            border-bottom: 5px solid #2ecc71;
+            transition: transform 0.2s ease;
+        }
+
+        .earning-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .earning-item .amount {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #0a4b33;
+            line-height: 1.2;
+        }
+
+        .earning-item .description {
+            font-size: 1.1rem;
+            color: #1f4f1f;
+            margin: 12px 0 6px;
+        }
+
+        .earning-item i {
+            color: #f4b942; /* subtle star */
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+
+        .badge-green {
+            background: #0a4b33;
+            color: white;
+            padding: 4px 15px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        /* New to investing? — CTA card */
+        .newbie-card {
+            background: #e2f5e6;
+            border-radius: 30px;
+            padding: 2.2rem 2rem;
+            margin: 2.5rem 0 2rem;
+            border: 2px dashed #2e8b57;
+            text-align: center;
+        }
+
+        .newbie-card h3 {
+            font-size: 2rem;
+            color: #0a4b33;
+            margin-bottom: 1rem;
+            font-weight: 650;
+        }
+
+        .newbie-card .wa-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #0a4b33;
+            color: white;
+            text-decoration: none;
+            font-size: 1.6rem;
+            font-weight: 600;
+            padding: 0.9rem 2.8rem;
+            border-radius: 60px;
+            margin: 1.8rem 0 0.5rem;
+            border: 2px solid white;
+            box-shadow: 0 8px 16px rgba(0,70,30,0.2);
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .newbie-card .wa-link:hover {
+            background: #0f5e3f;
+            transform: scale(1.02);
+        }
+
+        .newbie-card .wa-link i {
+            font-size: 2rem;
+        }
+
+        .phone-note {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #1b4c1b;
+            background: white;
+            display: inline-block;
+            padding: 0.5rem 1.8rem;
+            border-radius: 60px;
+            margin-top: 0.8rem;
+            border: 1px solid #0a4b33;
+        }
+
+        /* extra "how people earned" simple list */
+        .story-list {
+            margin: 25px 0 5px;
+        }
+
+        .story-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 1rem 1.8rem;
+            border-radius: 50px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 8px rgba(0,30,0,0.05);
+            border: 1px solid #b8e0b8;
+        }
+
+        .story-icon {
+            background: #0a4b33;
+            width: 44px;
+            height: 44px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .story-desc {
+            font-size: 1.2rem;
+            color: #1d3b1d;
+        }
+
+        .story-desc strong {
+            color: #0a4b33;
+        }
+
+        /* footer / trust */
+        .footer-note {
+            text-align: center;
+            padding: 2rem 0.5rem 3rem;
+            color: #336633;
+            font-size: 1rem;
+            border-top: 1px solid #bae0ba;
+            margin-top: 1rem;
+        }
+
+        .footer-note i {
+            color: #0a4b33;
+        }
+
+        /* responsive */
+        @media (max-width: 600px) {
+            .hero-content h1 {
+                font-size: 1.9rem;
+            }
+            .hero-highlight {
+                font-size: 1.1rem;
+                padding: 0.5rem 1.2rem;
+            }
+            .section-title h2 {
+                font-size: 1.7rem;
+            }
+            .newbie-card h3 {
+                font-size: 1.7rem;
+            }
+            .newbie-card .wa-link {
+                font-size: 1.2rem;
+                padding: 0.8rem 1.5rem;
+            }
+            .phone-note {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* extra green-white touches */
+        .green-dot {
+            width: 10px;
+            height: 10px;
+            background: #2ecc71;
+            display: inline-block;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .wa-direct {
+            font-size: 1.4rem;
+            background: white;
+            border-radius: 80px;
+            padding: 0.8rem 2rem;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO section – first thing after tapping link -->
+    <div class="hero">
+        <div class="container hero-content">
+            <h1>Get Your Free Investing Roadmap.<br>Build Your First $1M.</h1>
+            <div class="hero-highlight">
+                <i class="fab fa-whatsapp"></i> call to leap · invest
+            </div>
+            <p style="margin-top: 2rem; font-size: 1.3rem; opacity: 0.95; max-width: 700px; margin-left: auto; margin-right: auto;">
+                Your leap towards smart, green returns — start with confidence.
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- ABOUT section -->
+        <div class="card-panel">
+            <div class="section-title">
+                <span><i class="fas fa-leaf"></i></span>
+                <h2>about call to leap</h2>
+            </div>
+            <div class="about-text">
+                <span class="green-dot"></span> We connect first-time investors with curated opportunities. 
+                <strong>“Call to Leap Invest”</strong> is your entry point to building wealth through simple, 
+                transparent guidance. No jargon, no complexity — just a hand to hold as you take off.
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px;">
+                <div><i class="fas fa-check-circle" style="color:#0a4b33;"></i> 100% beginner friendly</div>
+                <div><i class="fas fa-check-circle" style="color:#0a4b33;"></i> Roadmap tailored to you</div>
+                <div><i class="fas fa-check-circle" style="color:#0a4b33;"></i> Green & white transparency</div>
+            </div>
+        </div>
+
+        <!-- HOW PEOPLE EARNED (social proof) -->
+        <div class="card-panel" style="background: #ffffff;">
+            <div class="section-title">
+                <span><i class="fas fa-chart-line"></i></span>
+                <h2>leaps others made</h2>
+            </div>
+            <div class="earnings-grid">
+                <div class="earning-item">
+                    <i class="fas fa-star"></i>
+                    <div class="amount">+$127k</div>
+                    <div class="description">from duplex fund in 14 months</div>
+                    <span class="badge-green">verified</span>
+                </div>
+                <div class="earning-item">
+                    <i class="fas fa-star"></i>
+                    <div class="amount">64% return</div>
+                    <div class="description">green energy basket · 2 yrs</div>
+                    <span class="badge-green">active</span>
+                </div>
+                <div class="earning-item">
+                    <i class="fas fa-star"></i>
+                    <div class="amount">$350k</div>
+                    <div class="description">index + leap portfolio · 3.5 yrs</div>
+                    <span class="badge-green">compound</span>
+                </div>
+                <div class="earning-item">
+                    <i class="fas fa-star"></i>
+                    <div class="amount">2.8x</div>
+                    <div class="description">early stage tech (exit)</div>
+                    <span class="badge-green">realized</span>
+                </div>
+            </div>
+
+            <!-- additional mini story list (earnings detail) -->
+            <div class="story-list">
+                <div class="story-item">
+                    <div class="story-icon"><i class="fas fa-user-tie"></i></div>
+                    <div class="story-desc"><strong>Linda R.</strong> turned $12k → $41k in 22 months with roadmap</div>
+                </div>
+                <div class="story-item">
+                    <div class="story-icon"><i class="fas fa-user-graduate"></i></div>
+                    <div class="story-desc"><strong>Marcus</strong> (new investor 2023) earned $16k passive</div>
+                </div>
+                <div class="story-item">
+                    <div class="story-icon"><i class="fas fa-people-group"></i></div>
+                    <div class="story-desc"><strong>Family fund:</strong> +$203k since joining leap</div>
+                </div>
+            </div>
+            <p style="text-align: right; font-style: italic; color: #2a5e2a;"><i class="fas fa-circle-check" style="color:#0a4b33;"></i> past performance doesn't guarantee future results, but we love to share</p>
+        </div>
+
+        <!-- NEW TO INVESTING?  CLICK HERE — WHATSAPP CUSTOMER CARE -->
+        <div class="newbie-card">
+            <h3>✨ New to investing? Click here ✨</h3>
+            <p style="font-size: 1.3rem; margin-bottom: 0.5rem; color: #123012;">
+                <i class="fas fa-hand-pointer" style="color:#0a4b33;"></i> 
+                Start a personal chat — ask anything, get your roadmap
+            </p>
+            <!-- WhatsApp link with the provided number -->
+            <a href="https://wa.me/15484772197" class="wa-link" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-whatsapp"></i> Wanna start investing? Message me on WhatsApp
+            </a>
+            <div class="phone-note">
+                <i class="fab fa-whatsapp" style="color:#25d366;"></i> +1 (548) 477-2197
+            </div>
+            <p style="margin-top: 1.2rem; font-size: 1.1rem; background: white; padding: 0.5rem 1rem; border-radius: 40px; display: inline-block;">
+                <i class="fas fa-clock" style="color:#0a4b33;"></i> usually replies within minutes
+            </p>
+        </div>
+
+        <!-- extra reminder: roadmap & WhatsApp direct -->
+        <div style="background: white; border-radius: 60px; padding: 1.5rem 2rem; text-align: center; border: 2px solid #2ecc71; margin: 2rem 0 1rem;">
+            <span style="font-size: 1.6rem; font-weight: 600; color: #0a4b33; display: block;">📞 your leap hotline</span>
+            <p style="font-size: 1.3rem; margin: 10px 0;">Tap the green button above or save the number:</p>
+            <div style="font-size: 1.8rem; font-weight: 700; color: #1b5e1b; letter-spacing: 1px;">+1 (548) 477-2197</div>
+            <div style="margin-top: 20px;"><i class="fas fa-download" style="color:#0f5e3f;"></i> free roadmap pdf also via WhatsApp</div>
+        </div>
+
+        <!-- subtle trustworthy footer -->
+        <div class="footer-note">
+            <i class="fas fa-seedling"></i> call to leap invest — green & white simplicity. 
+            <span style="display: block; margin-top: 8px;">✉️ no login · no signup · just honest guidance</span>
+        </div>
+    </div>
+
+    <!-- optional sticky wa badge (small) but not needed; everything visible -->
+    <!-- but to be extra helpful, a small floating dot (only decorative) -->
+    <div style="position: fixed; bottom: 20px; right: 20px; background: white; border-radius: 80px; padding: 8px 18px; box-shadow: 0 5px 20px rgba(0,80,20,0.3); border: 2px solid #0a4b33; font-weight: 600; color: #0a4b33;">
+        <i class="fab fa-whatsapp" style="color:#25d366; font-size: 1.3rem;"></i> +1 (548) 477-2197
+    </div>
+
+    <!-- ensure that the first thing people see is the headline, no overlays -->
+</body>
+</html>
